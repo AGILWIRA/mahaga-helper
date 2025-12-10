@@ -5,9 +5,292 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  padding: 20px 0;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100vh;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+/* Form Container Wrapper */
+.form-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 16px;
+  background-color: #f3f4f6;
+}
+
+/* Main Form Container */
+.form-container {
+  width: 100%;
+  max-width: 1280px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Header */
+.form-header {
+  background: linear-gradient(to right, rgb(37, 99, 235), rgb(29, 78, 216));
+  padding: 32px;
+}
+
+.form-header h1 {
+  font-size: 30px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 8px;
+  margin-top: 0;
+}
+
+.form-header p {
+  color: rgb(191, 219, 254);
+  margin: 0;
+}
+
+.form-footer {
+  background: linear-gradient(to right, rgb(37, 99, 235), rgb(29, 78, 216));
+  padding: 32px;
+  margin-top: 20px;
+}
+
+.form-footer h1 {
+  font-size: 30px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 8px;
+  margin-top: 0;
+}
+
+.form-footer p {
+  color: rgb(191, 219, 254);
+  margin: 0;
+}
+
+/* Form Content */
+.form-content {
+  padding: 32px;
+}
+
+form {
+  width: 100%;
+}
+
+/* Section Title */
+.section-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(31, 41, 55);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: rgb(31, 41, 55);
+  margin-bottom: 24px;
+  margin-top: 0;
+}
+
+/* Input Sections */
+.judul-section {
+  margin-bottom: 32px;
+}
+
+.date-section {
+  margin-bottom: 32px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.divider {
+  border-top: 1px solid rgb(229, 231, 235);
+  margin: 32px 0;
+}
+
+/* File Upload Section */
+.files-section {
+  margin-bottom: 32px;
+}
+
+.files-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* Input Styles */
+input[type='text'],
+input[type='date'],
+input[type='number'],
+input[type='file'] {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid rgb(209, 213, 219);
+  transition: all 0.3s ease;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+input[type='text']:focus,
+input[type='number']:focus,
+input[type='date']:focus {
+  outline: none;
+  border-color: rgb(59, 130, 246);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+input[type='text']:disabled,
+input[type='number']:disabled,
+input[type='date']:disabled {
+  background-color: rgb(243, 244, 246);
+  color: rgb(55, 65, 81);
+  cursor: not-allowed;
+}
+
+/* File Upload Box Styles */
+.file-upload-box {
+  padding: 24px;
+  border: 2px dashed rgb(209, 213, 219);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.file-upload-box:hover {
+  border-color: rgb(96, 165, 250);
+  background-color: rgb(240, 249, 255);
+}
+
+.file-upload-box.controller-ap {
+  border-color: rgb(192, 132, 250);
+  background-color: rgb(250, 245, 255);
+}
+
+.file-upload-box.controller-ap:hover {
+  border-color: rgb(168, 85, 247);
+  background-color: rgb(245, 230, 255);
+}
+
+.file-upload-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(55, 65, 81);
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.file-upload-hint {
+  margin-top: 12px;
+  font-size: 12px;
+  color: rgb(75, 85, 99);
+}
+
+/* Button Styles */
+button {
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Generate Button */
+.btn-generate {
+  flex: none;
+  padding: 12px 32px;
+  background: linear-gradient(to right, rgb(37, 99, 235), rgb(29, 78, 216));
+  color: white;
+  font-size: 16px;
+}
+
+.btn-generate:hover:not(:disabled) {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Download Button */
+.btn-download {
+  padding: 12px 24px;
+  background-color: rgb(22, 163, 74);
+  color: white;
+  font-size: 16px;
+}
+
+.btn-download:hover {
+  background-color: rgb(16, 185, 129);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Button Container */
+.button-container {
+  border-top: 1px solid rgb(229, 231, 235);
+  padding-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.download-info {
+  font-size: 14px;
+  color: rgb(75, 85, 99);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Spinner Animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
 }
